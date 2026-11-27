@@ -1,0 +1,16 @@
+{
+  "name": "bytnext-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c blue,green \"npm:dev --workspace=@bytnext/web\" \"npm:dev --workspace=@bytnext/api\"",
+    "dev:web": "npm run dev --workspace=@bytnext/web",
+    "dev:api": "npm run dev --workspace=@bytnext/api",
+    "build": "npm run build --workspace=@bytnext/web && npm run build --workspace=@bytnext/api",
+    "start": "concurrently -k -n web,api -c blue,green \"npm:start --workspace=@bytnext/web\" \"npm:start --workspace=@bytnext/api\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
